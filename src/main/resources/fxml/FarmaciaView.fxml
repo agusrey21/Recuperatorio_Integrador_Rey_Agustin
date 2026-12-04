@@ -11,8 +11,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 
-
-<AnchorPane id="AnchorPane" prefHeight="664.0" prefWidth="743.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26" fx:controller="controlador.FarmaciaControlador">
+<AnchorPane id="AnchorPane" prefHeight="664.0" prefWidth="743.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controlador.FarmaciaControlador">
    <children>
       <Label layoutX="7.0" layoutY="127.0" text="Fecha de Vencimiento: " />
       <TextField fx:id="txtNombreComercio" layoutX="68.0" layoutY="46.0" />
@@ -35,13 +34,7 @@
             <Button fx:id="limpiarCampos" mnemonicParsing="false" onAction="#limpiarCampos" text="Limpiar" />
          </children>
       </HBox>
-      <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" text="Button" />
-      <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" text="Button" />
-      <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" text="Button" />
-      <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" text="Button" />
-      <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" text="Button" />
-      <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" text="Button" />
-      <TableView layoutX="78.0" layoutY="332.0" prefHeight="211.0" prefWidth="446.0">
+      <TableView fx:id="tablaProductos" layoutX="78.0" layoutY="332.0" prefHeight="211.0" prefWidth="446.0">
         <columns>
           <TableColumn fx:id="colTipo" prefWidth="75.0" text="TIPO" />
           <TableColumn fx:id="colNombre" prefWidth="75.0" text="NOMBRE" />

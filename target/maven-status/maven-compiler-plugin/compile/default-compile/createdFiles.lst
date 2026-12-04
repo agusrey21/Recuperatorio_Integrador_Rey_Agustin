@@ -1,0 +1,12 @@
+servicio\FarmaciaServicio.class
+modelo\Medicamento.class
+com\mycompany\farmaciaventas\SecondaryController.class
+controlador\RadioButton.class
+modelo\ProductoFarmaceutico.class
+com\mycompany\farmaciaventas\excepcion\ValidacionProductoException.class
+modelo\Suplemento.class
+com\mycompany\farmaciaventas\App.class
+module-info.class
+com\mycompany\farmaciaventas\PrimaryController.class
+controlador\FarmaciaControlador.class
+modelo\ObjetivoSuplemento.class
