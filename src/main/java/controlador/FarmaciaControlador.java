@@ -81,7 +81,13 @@ public class FarmaciaControlador implements Initializable{
     
     @Override
     public void initialize(URL url, ResourceBundle rb){
-        servicio = new FarmaciaServicio();
+        try {
+            servicio = new FarmaciaServicio();
+        } catch (IOException ex) {
+            System.getLogger(FarmaciaControlador.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        } catch (ClassNotFoundException ex) {
+            System.getLogger(FarmaciaControlador.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
         
         grupoTipo = new ToggleGroup();
         rbMedicamento.setToggleGroup(grupoTipo);
@@ -95,17 +101,17 @@ public class FarmaciaControlador implements Initializable{
         rbMedicamento.setOnAction(e -> actualizarControlesPorTipo());
         rbSuplemento.setOnAction(e -> actualizarControlesPorTipo());
         
-        colTipo.setCellFactory(new PropertyValueFactory<>("tipoProducto"));
-        colNombre.setCellFactory(new PropertyValueFactory<>("nombreComercial"));
-        colDosis.setCellFactory(new PropertyValueFactory<>("dosis"));
-        colVencimiento.setCellFactory(new PropertyValueFactory<>("fechaVencimiento"));
-        colDetalle.setCellFactory(new PropertyValueFactory<>("detalle"));
+        colTipo.setCellValueFactory(new PropertyValueFactory<ProductoFarmaceutico, String>("tipoProducto"));
+        colNombre.setCellValueFactory(new PropertyValueFactory<ProductoFarmaceutico, String>("nombreComercial"));
+        colDosis.setCellValueFactory(new PropertyValueFactory<ProductoFarmaceutico, String>("dosis"));
+        colVencimiento.setCellValueFactory(new PropertyValueFactory<ProductoFarmaceutico, String>("fechaVencimiento"));
+        colDetalle.setCellValueFactory(new PropertyValueFactory<ProductoFarmaceutico, String>("detalle"));
         
-        tablaProductos.getSelectionModel().selectedItemProperty().addListener((obs, oldSel, newSel){
+        tablaProductos.getSelectionModel().selectedItemProperty().addListener((obs, oldSel, newSel)->{
         if (newSel != null){
                 cargarFormulario(newSel);
             }
-    });
+        });
         refrescarTabla();
         lblMensaje.setText("Productos cargados.");
     }
